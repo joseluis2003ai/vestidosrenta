@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vestidos de Coctel - AURA DRESSES</title>
+    <link rel="stylesheet" href="styles-renta.css">
+    <link rel="stylesheet" href="catalogo.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<!-- Sistema de autenticación -->
+<script src="/auth.js"></script>
+<body>
+    <header class="header">
+        <nav class="navbar">
+            <div class="logo">AURA DRESSES</div>
+            <div class="nav-items">
+                <a href="index.html" class="nav-link">INICIO</a>
+                <div class="catalog-menu">
+                    <a href="VestidosNoche.html" class="nav-link">VESTIDOS DE NOCHE</a>
+                    <a href="vestidosGala.html" class="nav-link">VESTIDOS DE GALA</a>
+                    <a href="VestidosNovia.html" class="nav-link">VESTIDOS DE NOVIA</a>
+                    <a href="VestidosCoctel.html" class="nav-link active">VESTIDOS DE COCTEL</a>
+                </div>
+                
+            </div>
+            <div class="nav-actions">
+                <!-- Sección para usuarios NO logueados -->
+                <div id="guestSection" class="auth-buttons">
+                    <button class="user-btn" onclick="window.location.href='Sesion.html'">👤 Iniciar Sesión</button>
+                </div>
+                
+                <!-- Sección para usuarios SÍ logueados -->
+                <div id="userSection" class="user-menu" style="display: none;">
+                    <div class="user-info">
+                        <span class="user-name" id="userName">Usuario</span>
+                        <div class="user-dropdown">
+                            <button class="user-btn" id="userMenuBtn">
+                                <i class="fas fa-user-circle"></i>
+                            </button>
+                            <div class="dropdown-content" id="dropdownContent">
+                                <a href="#" class="dropdown-item">
+                                    <i class="fas fa-user"></i> Mi Perfil
+                                </a>
+                                <a href="#" class="dropdown-item">
+                                    <i class="fas fa-history"></i> Mis Rentas
+                                </a>
+                                <a href="#" class="dropdown-item">
+                                    <i class="fas fa-heart"></i> Favoritos
+                                </a>
+                                <div class="dropdown-divider"></div>
+                                <a href="#" class="dropdown-item logout-btn" onclick="logout()">
+                                    <i class="fas fa-sign-out-alt"></i> Cerrar Sesión
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main class="catalog-main">
+        <section class="catalog-hero">
+            <div class="hero-content">
+                <h1>Vestidos de Coctel</h1>
+                <p>Elegancia y estilo para eventos sociales y fiestas</p>
+            </div>
+        </section>
+
+        <section class="catalog-filters">
+            <div class="filter-container">
+                <div class="filter-group">
+                    <label for="longitud">Longitud:</label>
+                    <select id="longitud">
+                        <option value="">Todas las longitudes</option>
+                        <option value="corto">Corto (Arriba de la rodilla)</option>
+                        <option value="midi">Midi (En la pantorrilla)</option>
+                        <option value="tobillero">Tobillero</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label for="color">Color:</label>
+                    <select id="color">
+                        <option value="">Todos los colores</option>
+                        <option value="negro">Negro</option>
+                        <option value="rojo">Rojo</option>
+                        <option value="azul">Azul</option>
+                        <option value="rosa">Rosa</option>
+                        <option value="verde">Verde</option>
+                        <option value="multicolor">Multicolor</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label for="precio">Precio:</label>
+                    <select id="precio">
+                        <option value="">Todos los precios</option>
+                        <option value="0-800">$0 - $800</option>
+                        <option value="800-1500">$800 - $1,500</option>
+                        <option value="1500-2500">$1,500 - $2,500</option>
+                        <option value="2500+">$2,500+</option>
+                    </select>
+                </div>
+            </div>
+        </section>
+
+        <section class="dresses-grid">
+            <!-- Vestido 1 -->
+            <div class="dress-card">
+                <div class="dress-image">
+                    <img src="Imagenes/vestido-coctel-1.jpg" alt="Little Black Dress Clásico" onerror="this.src='https://via.placeholder.com/300x400/000000/FFFFFF?text=Little+Black+Dress'">
+                    <div class="dress-overlay">
+                        <button class="favorite-btn">
+                            <i class="far fa-heart"></i>
+                        </button>
+                        <span class="dress-label">CLÁSICO</span>
+                    </div>
+                </div>
+                <div class="dress-info">
+                    <h3>Little Black Dress</h3>
+                    <p class="dress-description">Vestido negro corto con escote barco y manga 3/4</p>
+                    <div class="dress-details">
+                        <span class="dress-size">Tallas: XS - XL</span>
+                        <span class="dress-price">$850</span>
+                    </div>
+                    <button class="rent-btn" onclick="openRentModal(1)">Rentar Ahora</button>
+                </div>
+            </div>
+
+            <!-- Vestido 2 -->
+            <div class="dress-card">
+                <div class="dress-image">
+                    <img src="Imagenes/vestido-coctel-2.jpg" alt="Vestido Rojo con Volantes" onerror="this.src='https://via.placeholder.com/300x400/DC143C/FFFFFF?text=Rojo+Volantes'">
+                    <div class="dress-overlay">
+                        <button class="favorite-btn">
+                            <i class="far fa-heart"></i>
+                        </button>
+                    </div>
+                </div>
+                <div class="dress-info">
+                    <h3>Rojo Pasión</h3>
+                    <p class="dress-description">Vestido rojo con volantes en hombros y falda</p>
+                    <div class="dress-details">
+                        <span class="dress-size">Tallas: S - L</span>
+                        <span class="dress-price">$1,200</span>
+                    </div>
+                    <button class="rent-btn" onclick="openRentModal(2)">Rentar Ahora</button>
+                </div>
+            </div>
+
+            <!-- Vestido 3 -->
+            <div class="dress-card">
+                <div class="dress-image">
+                    <img src="Imagenes/vestido-coctel-3.jpg" alt="Vestido Azul Midi con Estampado" onerror="this.src='https://via.placeholder.com/300x400/1E90FF/FFFFFF?text=Azul+Midi+Estampado'">
+                    <div class="dress-overlay">
+                        <button class="favorite-btn">
+                            <i class="far fa-heart"></i>
+                        </button>
+                        <span class="dress-label">NUEVO</span>
+                    </div>
+                </div>
+                <div class="dress-info">
+                    <h3>Azul Cobalto</h3>
+                    <p class="dress-description">Vestido midi azul con estampado floral y tirantes finos</p>
+                    <div class="dress-details">
+                        <span class="dress-size">Tallas: XS - XL</span>
+                        <span class="dress-price">$1,500</span>
+                    </div>
+                    <button class="rent-btn" onclick="openRentModal(3)">Rentar Ahora</button>
+                </div>
+            </div>
+
+            <!-- Vestido 4 -->
+            <div class="dress-card">
+                <div class="dress-image">
+                    <img src="Imagenes/vestido-coctel-4.jpg" alt="Vestido Rosa con Lazo" onerror="this.src='https://via.placeholder.com/300x400/FFC0CB/000000?text=Rosa+Lazo'">
+                    <div class="dress-overlay">
+                        <button class="favorite-btn">
+                            <i class="far fa-heart"></i>
+                        </button>
+                    </div>
+                </div>
+                <div class="dress-info">
+                    <h3>Rosa Chic</h3>
+                    <p class="dress-description">Vestido rosa palo con lazo en la cintura y cuello halter</p>
+                    <div class="dress-details">
+                        <span class="dress-size">Tallas: M - XL</span>
+                        <span class="dress-price">$950</span>
+                    </div>
+                    <button class="rent-btn" onclick="openRentModal(4)">Rentar Ahora</button>
+                </div>
+            </div>
+
+            <!-- Vestido 5 -->
+            <div class="dress-card">
+                <div class="dress-image">
+                    <img src="Imagenes/vestido-coctel-5.jpg" alt="Vestido Verde Esmeralda con Escote" onerror="this.src='https://via.placeholder.com/300x400/008080/FFFFFF?text=Verde+Escote'">
+                    <div class="dress-overlay">
+                        <button class="favorite-btn">
+                            <i class="far fa-heart"></i>
+                        </button>
+                        <span class="dress-label">MÁS RENTADO</span>
+                    </div>
+                </div>
+                <div class="dress-info">
+                    <h3>Verde Esmeralda</h3>
+                    <p class="dress-description">Vestido verde esmeralda con escote en V y falda plisada</p>
+                    <div class="dress-details">
+                        <span class="dress-size">Tallas: XS - L</span>
+                        <span class="dress-price">$1,800</span>
+                    </div>
+                    <button class="rent-btn" onclick="openRentModal(5)">Rentar Ahora</button>
+                </div>
+            </div>
+
+            <!-- Vestido 6 -->
+            <div class="dress-card">
+                <div class="dress-image">
+                    <img src="Imagenes/vestido-coctel-6.jpg" alt="Vestido Blanco con Encaje" onerror="this.src='https://via.placeholder.com/300x400/F5F5F5/000000?text=Blanco+Encaje'">
+                    <div class="dress-overlay">
+                        <button class="favorite-btn">
+                            <i class="far fa-heart"></i>
+                        </button>
+                    </div>
+                </div>
+                <div class="dress-info">
+                    <h3>Blanco Fresco</h3>
+                    <p class="dress-description">Vestido blanco con detalles de encaje y corte sirena</p>
+                    <div class="dress-details">
+                        <span class="dress-size">Tallas: S - XL</span>
+                        <span class="dress-price">$1,350</span>
+                    </div>
+                    <button class="rent-btn" onclick="openRentModal(6)">Rentar Ahora</button>
+                </div>
+            </div>
+
+            <!-- Vestido 7 -->
+            <div class="dress-card">
+                <div class="dress-image">
+                    <img src="Imagenes/vestido-coctel-7.jpg" alt="Vestido Dorado con Brillos" onerror="this.src='https://via.placeholder.com/300x400/FFD700/000000?text=Dorado+BRILLOS'">
+                    <div class="dress-overlay">
+                        <button class="favorite-btn">
+                            <i class="far fa-heart"></i>
+                        </button>
+                    </div>
+                </div>
+                <div class="dress-info">
+                    <h3>Dorado Brillante</h3>
+                    <p class="dress-description">Vestido dorado corto con brillos y espalda descubierta</p>
+                    <div class="dress-details">
+                        <span class="dress-size">Tallas: XS - L</span>
+                        <span class="dress-price">$2,100</span>
+                    </div>
+                    <button class="rent-btn" onclick="openRentModal(7)">Rentar Ahora</button>
+                </div>
+            </div>
+
+            <!-- Vestido 8 -->
+            <div class="dress-card">
+                <div class="dress-image">
+                    <img src="Imagenes/vestido-coctel-8.jpg" alt="Vestido Estampado Tropical" onerror="this.src='https://via.placeholder.com/300x400/FF7F50/FFFFFF?text=Estampado+Tropical'">
+                    <div class="dress-overlay">
+                        <button class="favorite-btn">
+                            <i class="far fa-heart"></i>
+                        </button>
+                        <span class="dress-label">VIBE VERANO</span>
+                    </div>
+                </div>
+                <div class="dress-info">
+                    <h3>Tropical Fiesta</h3>
+                    <p class="dress-description">Vestido estampado tropical con mangas globo</p>
+                    <div class="dress-details">
+                        <span class="dress-size">Tallas: S - XL</span>
+                        <span class="dress-price">$1,100</span>
+                    </div>
+                    <button class="rent-btn" onclick="openRentModal(8)">Rentar Ahora</button>
+                </div>
+            </div>
+
+            <!-- Vestido 9 -->
+            <div class="dress-card">
+                <div class="dress-image">
+                    <img src="Imagenes/vestido-coctel-9.jpg" alt="Vestido Plateado con Slit" onerror="this.src='https://via.placeholder.com/300x400/C0C0C0/000000?text=Plateado+Slit'">
+                    <div class="dress-overlay">
+                        <button class="favorite-btn">
+                            <i class="far fa-heart"></i>
+                        </button>
+                    </div>
+                </div>
+                <div class="dress-info">
+                    <h3>Plata Moderna</h3>
+                    <p class="dress-description">Vestido plateado con slit lateral y cuello halter</p>
+                    <div class="dress-details">
+                        <span class="dress-size">Tallas: M - XL</span>
+                        <span class="dress-price">$1,650</span>
+                    </div>
+                    <button class="rent-btn" onclick="openRentModal(9)">Rentar Ahora</button>
+                </div>
+            </div>
+
+            <!-- Vestido 10 -->
+            <div class="dress-card">
+                <div class="dress-image">
+                    <img src="Imagenes/vestido-coctel-10.jpg" alt="Vestido Negro con Transparencias" onerror="this.src='https://via.placeholder.com/300x400/2F4F4F/FFFFFF?text=Negro+Transparencia'">
+                    <div class="dress-overlay">
+                        <button class="favorite-btn">
+                            <i class="far fa-heart"></i>
+                        </button>
+                        <span class="dress-label">DISEÑADOR</span>
+                    </div>
+                </div>
+                <div class="dress-info">
+                    <h3>Misterio Negro</h3>
+                    <p class="dress-description">Vestido negro con transparencias y detalles de encaje</p>
+                    <div class="dress-details">
+                        <span class="dress-size">Tallas: XS - L</span>
+                        <span class="dress-price">$2,400</span>
+                    </div>
+                    <button class="rent-btn" onclick="openRentModal(10)">Rentar Ahora</button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Modal de Renta -->
+    <div id="rentModal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <h2>Rentar Vestido de Coctel</h2>
+            <form id="rentForm">
+                <div class="form-group">
+                    <label for="rentDate">Fecha del Evento:</label>
+                    <input type="date" id="rentDate" required>
+                </div>
+                <div class="form-group">
+                    <label for="returnDate">Fecha de Devolución:</label>
+                    <input type="date" id="returnDate" required>
+                </div>
+                <div class="form-group">
+                    <label for="dressSize">Talla:</label>
+                    <select id="dressSize" required>
+                        <option value="">Selecciona talla</option>
+                        <option value="XS">XS</option>
+                        <option value="S">S</option>
+                        <option value="M">M</option>
+                        <option value="L">L</option>
+                        <option value="XL">XL</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="eventType">Tipo de Evento:</label>
+                    <select id="eventType">
+                        <option value="">Selecciona tipo de evento</option>
+                        <option value="coctel">Cóctel</option>
+                        <option value="boda">Boda</option>
+                        <option value="graduacion">Graduación</option>
+                        <option value="fiesta">Fiesta</option>
+                        <option value="cena">Cena formal</option>
+                        <option value="otro">Otro</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="specialRequests">Peticiones Especiales:</label>
+                    <textarea id="specialRequests" rows="3" placeholder="Alguna modificación o petición especial..."></textarea>
+                </div>
+                <div class="rental-info">
+                    <div class="info-item">
+                        <i class="fas fa-truck"></i>
+                        <span>Envío express incluido (24-48 horas)</span>
+                    </div>
+                    <div class="info-item">
+                        <i class="fas fa-undo"></i>
+                        <span>Devolución fácil en 3 días hábiles</span>
+                    </div>
+                </div>
+                <div class="modal-actions">
+                    <button type="submit" class="confirm-rent-btn">Confirmar Renta</button>
+                    <button type="button" class="cancel-btn">Cancelar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>AURA DRESSES</h3>
+                <p>Renta de vestidos elegantes para ocasiones especiales</p>
+            </div>
+            <div class="footer-section">
+                <h3>Contacto</h3>
+                <p>Avenida de la Moda 123, Ciudad Elegante</p>
+                <p>Tel: +52 123-456-7890</p>
+                <p>Email: coctel@auradresses.com</p>
+            </div>
+            <div class="footer-section">
+                <h3>Entrega Rápida</h3>
+                <p>• Envío en 24-48 horas</p>
+                <p>• Recogida en tienda</p>
+                <p>• Devolución gratuita</p>
+            </div>
+            <div class="footer-section">
+                <h3>Síguenos</h3>
+                <div class="social-icons">
+                    <a href="#" class="social-icon"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" class="social-icon"><i class="fab fa-instagram"></i></a>
+                    <a href="#" class="social-icon"><i class="fab fa-tiktok"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="copyright">
+            <p>© 2024 AURA DRESSES. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <script src="catalogo.js"></script>
+    <script>
+        // Verificar autenticación
+        async function checkAuth() {
+            try {
+                const response = await fetch('/api/auth/user', {
+                    credentials: 'include'
+                });
+                const data = await response.json();
+                
+                if (data.isAuthenticated && data.user) {
+                    document.getElementById('userSection').style.display = 'flex';
+                    document.getElementById('guestSection').style.display = 'none';
+                    document.getElementById('userName').textContent = data.user.nombre;
+                } else {
+                    document.getElementById('userSection').style.display = 'none';
+                    document.getElementById('guestSection').style.display = 'block';
+                }
+            } catch (error) {
+                console.error('Error verificando autenticación:', error);
+                document.getElementById('userSection').style.display = 'none';
+                document.getElementById('guestSection').style.display = 'block';
+            }
+        }
+
+        async function logout() {
+            try {
+                const response = await fetch('/api/auth/logout', {
+                    method: 'POST',
+                    credentials: 'include'
+                });
+                const result = await response.json();
+                if (result.success) {
+                    window.location.href = 'index.html';
+                }
+            } catch (error) {
+                console.error('Error cerrando sesión:', error);
+            }
+        }
+
+        // Funciones para el modal de renta de coctel
+        function openRentModal(dressId) {
+            // Primero verificar si el usuario está autenticado
+            checkAuth();
+            
+            // Verificar autenticación antes de abrir el modal
+            fetch('/api/auth/user', {
+                credentials: 'include'
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.isAuthenticated) {
+                    // Usuario autenticado - mostrar modal
+                    const modal = document.getElementById('rentModal');
+                    modal.style.display = 'block';
+                    
+                    // Configurar fechas mínimas (hoy + 1 día para renta)
+                    const today = new Date();
+                    const minDate = new Date();
+                    minDate.setDate(today.getDate() + 1);
+                    
+                    const rentDateInput = document.getElementById('rentDate');
+                    const returnDateInput = document.getElementById('returnDate');
+                    
+                    // Formatear fechas para input type="date"
+                    const formatDate = (date) => {
+                        return date.toISOString().split('T')[0];
+                    };
+                    
+                    rentDateInput.min = formatDate(minDate);
+                    returnDateInput.min = formatDate(new Date(minDate.getTime() + 24 * 60 * 60 * 1000));
+                    
+                    // Establecer valores predeterminados (evento en 3 días, devolución en 5 días)
+                    const defaultRentDate = new Date();
+                    defaultRentDate.setDate(today.getDate() + 3);
+                    const defaultReturnDate = new Date(defaultRentDate);
+                    defaultReturnDate.setDate(defaultRentDate.getDate() + 2);
+                    
+                    rentDateInput.value = formatDate(defaultRentDate);
+                    returnDateInput.value = formatDate(defaultReturnDate);
+                    
+                    // Configurar cierre del modal
+                    const closeBtn = document.querySelector('.close-modal');
+                    const cancelBtn = document.querySelector('.cancel-btn');
+                    
+                    closeBtn.onclick = function() {
+                        modal.style.display = 'none';
+                    };
+                    
+                    cancelBtn.onclick = function() {
+                        modal.style.display = 'none';
+                    };
+                    
+                    // Configurar envío del formulario
+                    document.getElementById('rentForm').onsubmit = function(e) {
+                        e.preventDefault();
+                        
+                        const rentData = {
+                            dressId: dressId,
+                            dressType: 'coctel',
+                            rentDate: rentDateInput.value,
+                            returnDate: returnDateInput.value,
+                            size: document.getElementById('dressSize').value,
+                            eventType: document.getElementById('eventType').value,
+                            specialRequests: document.getElementById('specialRequests').value
+                        };
+                        
+                        // Aquí iría la lógica para enviar la solicitud de renta al servidor
+                        console.log('Datos de renta coctel:', rentData);
+                        
+                        // Simular éxito
+                        alert('¡Renta confirmada! Tu vestido será enviado por paquetería express. Recibirás el código de seguimiento en tu email.');
+                        modal.style.display = 'none';
+                    };
+                    
+                } else {
+                    // Usuario no autenticado - redirigir a login
+                    alert('Por favor, inicia sesión para rentar un vestido de cóctel.');
+                    window.location.href = 'Sesion.html';
+                }
+            })
+            .catch(error => {
+                console.error('Error verificando autenticación:', error);
+                alert('Error al verificar la autenticación. Por favor, intenta nuevamente.');
+            });
+        }
+
+        document.addEventListener('DOMContentLoaded', function() {
+            checkAuth();
+            
+            const userMenuBtn = document.getElementById('userMenuBtn');
+            const dropdownContent = document.getElementById('dropdownContent');
+            
+            if (userMenuBtn) {
+                userMenuBtn.addEventListener('click', function(e) {
+                    e.stopPropagation();
+                    dropdownContent.style.display = dropdownContent.style.display === 'block' ? 'none' : 'block';
+                });
+            }
+            
+            document.addEventListener('click', function() {
+                if (dropdownContent) {
+                    dropdownContent.style.display = 'none';
+                }
+            });
+        });
+    </script>
+</body>
+</html>

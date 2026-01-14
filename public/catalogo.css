@@ -1,0 +1,375 @@
+/* ===== ESTILOS PARA CATÁLOGO ===== */
+.catalog-main {
+    padding-top: 80px;
+    min-height: 100vh;
+}
+
+.catalog-hero {
+    background: linear-gradient(135deg, #f8f3e9 0%, #e8dfd1 100%);
+    padding: 60px 20px;
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.hero-content h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 3rem;
+    color: #8B7355;
+    margin-bottom: 15px;
+    font-weight: 700;
+}
+
+.hero-content p {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 1.2rem;
+    color: #666;
+    font-weight: 400;
+}
+
+/* Filtros */
+.catalog-filters {
+    background: white;
+    padding: 20px 0;
+    border-bottom: 1px solid #e8dfd1;
+    margin-bottom: 40px;
+}
+
+.filter-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    gap: 30px;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.filter-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.filter-group label {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 600;
+    color: #8B7355;
+    font-size: 0.9rem;
+}
+
+.filter-group select {
+    padding: 8px 12px;
+    border: 2px solid #e8dfd1;
+    border-radius: 8px;
+    font-family: 'Montserrat', sans-serif;
+    background: white;
+    color: #333;
+    min-width: 150px;
+    transition: border-color 0.3s ease;
+}
+
+.filter-group select:focus {
+    outline: none;
+    border-color: #8B7355;
+}
+
+/* Grid de vestidos */
+.dresses-grid {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px 60px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+}
+
+.dress-card {
+    background: white;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 5px 20px rgba(139, 115, 85, 0.1);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    position: relative;
+}
+
+.dress-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 30px rgba(139, 115, 85, 0.2);
+}
+
+.dress-image {
+    position: relative;
+    overflow: hidden;
+    height: 400px;
+}
+
+.dress-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.3s ease;
+}
+
+.dress-card:hover .dress-image img {
+    transform: scale(1.05);
+}
+
+.dress-overlay {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+}
+
+.favorite-btn {
+    background: rgba(255, 255, 255, 0.9);
+    border: none;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    color: #8B7355;
+}
+
+.favorite-btn:hover {
+    background: #8B7355;
+    color: white;
+}
+
+.favorite-btn.active {
+    background: #8B7355;
+    color: white;
+}
+
+.dress-info {
+    padding: 20px;
+}
+
+.dress-info h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem;
+    color: #333;
+    margin-bottom: 8px;
+    font-weight: 600;
+}
+
+.dress-description {
+    font-family: 'Montserrat', sans-serif;
+    color: #666;
+    font-size: 0.9rem;
+    margin-bottom: 15px;
+    line-height: 1.4;
+}
+
+.dress-details {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+.dress-size {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.85rem;
+    color: #8B7355;
+    font-weight: 500;
+}
+
+.dress-price {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 1.3rem;
+    color: #8B7355;
+    font-weight: 700;
+}
+
+.rent-btn {
+    width: 100%;
+    padding: 12px;
+    background: #8B7355;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.3s ease;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.rent-btn:hover {
+    background: #6d5a43;
+}
+
+/* Modal */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+    backdrop-filter: blur(5px);
+}
+
+.modal-content {
+    background-color: white;
+    margin: 5% auto;
+    padding: 30px;
+    border-radius: 15px;
+    width: 90%;
+    max-width: 500px;
+    position: relative;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+}
+
+.close-modal {
+    position: absolute;
+    right: 20px;
+    top: 15px;
+    font-size: 28px;
+    font-weight: bold;
+    cursor: pointer;
+    color: #8B7355;
+}
+
+.close-modal:hover {
+    color: #6d5a43;
+}
+
+.modal h2 {
+    font-family: 'Playfair Display', serif;
+    color: #8B7355;
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+.modal .form-group {
+    margin-bottom: 20px;
+}
+
+.modal label {
+    display: block;
+    margin-bottom: 5px;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 600;
+    color: #333;
+}
+
+.modal input,
+.modal select,
+.modal textarea {
+    width: 100%;
+    padding: 10px;
+    border: 2px solid #e8dfd1;
+    border-radius: 8px;
+    font-family: 'Montserrat', sans-serif;
+    transition: border-color 0.3s ease;
+}
+
+.modal input:focus,
+.modal select:focus,
+.modal textarea:focus {
+    outline: none;
+    border-color: #8B7355;
+}
+
+.modal-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 25px;
+}
+
+.confirm-rent-btn {
+    flex: 2;
+    padding: 12px;
+    background: #8B7355;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.3s ease;
+}
+
+.confirm-rent-btn:hover {
+    background: #6d5a43;
+}
+
+.cancel-btn {
+    flex: 1;
+    padding: 12px;
+    background: #e8dfd1;
+    color: #8B7355;
+    border: none;
+    border-radius: 8px;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.3s ease;
+}
+
+.cancel-btn:hover {
+    background: #d4c9b8;
+}
+
+/* Menu de catálogo */
+.catalog-menu {
+    display: flex;
+    gap: 20px;
+}
+
+.catalog-menu .nav-link {
+    font-size: 0.9rem;
+    padding: 8px 16px;
+    border-radius: 20px;
+    transition: all 0.3s ease;
+}
+
+.catalog-menu .nav-link.active {
+    background: #8B7355;
+    color: white;
+}
+
+.catalog-menu .nav-link:not(.active):hover {
+    background: #f8f3e9;
+    color: #8B7355;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .catalog-menu {
+        flex-direction: column;
+        gap: 10px;
+    }
+    
+    .filter-container {
+        flex-direction: column;
+        gap: 15px;
+    }
+    
+    .dresses-grid {
+        grid-template-columns: 1fr;
+        padding: 0 15px 40px;
+    }
+    
+    .hero-content h1 {
+        font-size: 2.2rem;
+    }
+    
+    .modal-content {
+        margin: 10% auto;
+        width: 95%;
+        padding: 20px;
+    }
+    
+    .modal-actions {
+        flex-direction: column;
+    }
+}

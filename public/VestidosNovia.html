@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vestidos de Novia - AURA DRESSES</title>
+    <link rel="stylesheet" href="styles-renta.css">
+    <link rel="stylesheet" href="catalogo.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<!-- Sistema de autenticación -->
+<script src="/auth.js"></script>
+<body>
+    <header class="header">
+        <nav class="navbar">
+            <div class="logo">AURA DRESSES</div>
+            <div class="nav-items">
+                <a href="index.html" class="nav-link">INICIO</a>
+                <div class="catalog-menu">
+                    <a href="VestidosNoche.html" class="nav-link">VESTIDOS DE NOCHE</a>
+                    <a href="vestidosGala.html" class="nav-link">VESTIDOS DE GALA</a>
+                    <a href="VestidosNovia.html" class="nav-link active">VESTIDOS DE NOVIA</a>
+                    <a href="VestidosCoctel.html" class="nav-link">VESTIDOS DE COCTEL</a>
+                </div>
+                
+            </div>
+            <div class="nav-actions">
+                <!-- Sección para usuarios NO logueados -->
+                <div id="guestSection" class="auth-buttons">
+                    <button class="user-btn" onclick="window.location.href='Sesion.html'">👤 Iniciar Sesión</button>
+                </div>
+                
+                <!-- Sección para usuarios SÍ logueados -->
+                <div id="userSection" class="user-menu" style="display: none;">
+                    <div class="user-info">
+                        <span class="user-name" id="userName">Usuario</span>
+                        <div class="user-dropdown">
+                            <button class="user-btn" id="userMenuBtn">
+                                <i class="fas fa-user-circle"></i>
+                            </button>
+                            <div class="dropdown-content" id="dropdownContent">
+                                <a href="#" class="dropdown-item">
+                                    <i class="fas fa-user"></i> Mi Perfil
+                                </a>
+                                <a href="#" class="dropdown-item">
+                                    <i class="fas fa-history"></i> Mis Rentas
+                                </a>
+                                <a href="#" class="dropdown-item">
+                                    <i class="fas fa-heart"></i> Favoritos
+                                </a>
+                                <div class="dropdown-divider"></div>
+                                <a href="#" class="dropdown-item logout-btn" onclick="logout()">
+                                    <i class="fas fa-sign-out-alt"></i> Cerrar Sesión
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main class="catalog-main">
+        <section class="catalog-hero">
+            <div class="hero-content">
+                <h1>Vestidos de Novia</h1>
+                <p>El vestido perfecto para tu día más especial</p>
+            </div>
+        </section>
+
+        <section class="catalog-filters">
+            <div class="filter-container">
+                <div class="filter-group">
+                    <label for="estilo">Estilo:</label>
+                    <select id="estilo">
+                        <option value="">Todos los estilos</option>
+                        <option value="princesa">Princesa</option>
+                        <option value="sirena">Sirena</option>
+                        <option value="imperio">Imperio</option>
+                        <option value="linea-a">Línea A</option>
+                        <option value="sheath">Sheath</option>
+                        <option value="bohemio">Bohemio</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label for="material">Material:</label>
+                    <select id="material">
+                        <option value="">Todos los materiales</option>
+                        <option value="encaje">Encaje</option>
+                        <option value="satin">Satín</option>
+                        <option value="tul">Tul</option>
+                        <option value="organza">Organza</option>
+                        <option value="chantilly">Chantilly</option>
+                        <option value="tafetán">Tafetán</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label for="precio">Precio:</label>
+                    <select id="precio">
+                        <option value="">Todos los precios</option>
+                        <option value="5000-10000">$5,000 - $10,000</option>
+                        <option value="10000-20000">$10,000 - $20,000</option>
+                        <option value="20000-30000">$20,000 - $30,000</option>
+                        <option value="30000+">$30,000+</option>
+                    </select>
+                </div>
+            </div>
+        </section>
+
+        <section class="dresses-grid">
+            <!-- Vestido 1 -->
+            <div class="dress-card">
+                <div class="dress-image">
+                    <img src="Imagenes/vestido-novia-1.jpg" alt="Vestido de Novia Princesa con Cola Larga" onerror="this.src='https://via.placeholder.com/300x400/FFFFFF/000000?text=Novia+Princesa+Cola'">
+                    <div class="dress-overlay">
+                        <button class="favorite-btn">
+                            <i class="far fa-heart"></i>
+                        </button>
+                        <span class="dress-label">MÁS POPULAR</span>
+                    </div>
+                </div>
+                <div class="dress-info">
+                    <h3>Sueño Real</h3>
+                    <p class="dress-description">Vestido princesa con cola de 2 metros y detalles de encaje</p>
+                    <div class="dress-details">
+                        <span class="dress-size">Tallas: XS - XL</span>
+                        <span class="dress-price">$18,500</span>
+                    </div>
+                    <button class="rent-btn" onclick="openRentModal(1)">Consultar Disponibilidad</button>
+                </div>
+            </div>
+
+            <!-- Vestido 2 -->
+            <div class="dress-card">
+                <div class="dress-image">
+                    <img src="Imagenes/vestido-novia-2.jpg" alt="Vestido de Novia Sirena con Encaje" onerror="this.src='https://via.placeholder.com/300x400/FAF0E6/000000?text=Novia+Sirena+Encaje'">
+                    <div class="dress-overlay">
+                        <button class="favorite-btn">
+                            <i class="far fa-heart"></i>
+                        </button>
+                    </div>
+                </div>
+                <div class="dress-info">
+                    <h3>Elegancia Clásica</h3>
+                    <p class="dress-description">Vestido sirena con encaje francés y escote corazón</p>
+                    <div class="dress-details">
+                        <span class="dress-size">Tallas: S - L</span>
+                        <span class="dress-price">$22,000</span>
+                    </div>
+                    <button class="rent-btn" onclick="openRentModal(2)">Consultar Disponibilidad</button>
+                </div>
+            </div>
+
+            <!-- Vestido 3 -->
+            <div class="dress-card">
+                <div class="dress-image">
+                    <img src="Imagenes/vestido-novia-3.jpg" alt="Vestido de Novia Bohemio con Mangas" onerror="this.src='https://via.placeholder.com/300x400/FFF5EE/000000?text=Novia+Bohemia'">
+                    <div class="dress-overlay">
+                        <button class="favorite-btn">
+                            <i class="far fa-heart"></i>
+                        </button>
+                        <span class="dress-label">NUEVO</span>
+                    </div>
+                </div>
+                <div class="dress-info">
+                    <h3>Bohemia Encantada</h3>
+                    <p class="dress-description">Vestido bohemio con mangas largas y detalles florales</p>
+                    <div class="dress-details">
+                        <span class="dress-size">Tallas: XS - M</span>
+                        <span class="dress-price">$15,800</span>
+                    </div>
+                    <button class="rent-btn" onclick="openRentModal(3)">Consultar Disponibilidad</button>
+                </div>
+            </div>
+
+            <!-- Vestido 4 -->
+            <div class="dress-card">
+                <div class="dress-image">
+                    <img src="Imagenes/vestido-novia-4.jpg" alt="Vestido de Novia Minimalista Línea A" onerror="this.src='https://via.placeholder.com/300x400/FDF5E6/000000?text=Novia+Minimalista'">
+                    <div class="dress-overlay">
+                        <button class="favorite-btn">
+                            <i class="far fa-heart"></i>
+                        </button>
+                    </div>
+                </div>
+                <div class="dress-info">
+                    <h3>Minimalismo Elegante</h3>
+                    <p class="dress-description">Vestido línea A con corte sencillo y espalda descubierta</p>
+                    <div class="dress-details">
+                        <span class="dress-size">Tallas: XS - L</span>
+                        <span class="dress-price">$12,500</span>
+                    </div>
+                    <button class="rent-btn" onclick="openRentModal(4)">Consultar Disponibilidad</button>
+                </div>
+            </div>
+
+            <!-- Vestido 5 -->
+            <div class="dress-card">
+                <div class="dress-image">
+                    <img src="Imagenes/vestido-novia-5.jpg" alt="Vestido de Novia con Velo y Pedrería" onerror="this.src='https://via.placeholder.com/300x400/FFFAFA/000000?text=Novia+Velo+Pedrería'">
+                    <div class="dress-overlay">
+                        <button class="favorite-btn">
+                            <i class="far fa-heart"></i>
+                        </button>
+                        <span class="dress-label">INCLUYE VELO</span>
+                    </div>
+                </div>
+                <div class="dress-info">
+                    <h3>Brillo Nupcial</h3>
+                    <p class="dress-description">Vestido con pedrería completa y velo de 3 metros</p>
+                    <div class="dress-details">
+                        <span class="dress-size">Tallas: M - XL</span>
+                        <span class="dress-price">$28,000</span>
+                    </div>
+                    <button class="rent-btn" onclick="openRentModal(5)">Consultar Disponibilidad</button>
+                </div>
+            </div>
+
+            <!-- Vestido 6 -->
+            <div class="dress-card">
+                <div class="dress-image">
+                    <img src="Imagenes/vestido-novia-6.jpg" alt="Vestido de Novia Vintage con Manga de Encaje" onerror="this.src='https://via.placeholder.com/300x400/F5F5DC/000000?text=Novia+Vintage'">
+                    <div class="dress-overlay">
+                        <button class="favorite-btn">
+                            <i class="far fa-heart"></i>
+                        </button>
+                    </div>
+                </div>
+                <div class="dress-info">
+                    <h3>Vintage Romántico</h3>
+                    <p class="dress-description">Vestido estilo vintage con manga de encaje y cola corta</p>
+                    <div class="dress-details">
+                        <span class="dress-size">Tallas: S - XL</span>
+                        <span class="dress-price">$16,500</span>
+                    </div>
+                    <button class="rent-btn" onclick="openRentModal(6)">Consultar Disponibilidad</button>
+                </div>
+            </div>
+
+            <!-- Vestido 7 -->
+            <div class="dress-card">
+                <div class="dress-image">
+                    <img src="Imagenes/vestido-novia-7.jpg" alt="Vestido de Novia Imperio con Lazo" onerror="this.src='https://via.placeholder.com/300x400/FFFFF0/000000?text=Novia+Imperio+Lazo'">
+                    <div class="dress-overlay">
+                        <button class="favorite-btn">
+                            <i class="far fa-heart"></i>
+                        </button>
+                    </div>
+                </div>
+                <div class="dress-info">
+                    <h3>Imperio Elegante</h3>
+                    <p class="dress-description">Vestido imperio con lazo en la cintura y falda de organza</p>
+                    <div class="dress-details">
+                        <span class="dress-size">Tallas: XS - L</span>
+                        <span class="dress-price">$14,200</span>
+                    </div>
+                    <button class="rent-btn" onclick="openRentModal(7)">Consultar Disponibilidad</button>
+                </div>
+            </div>
+
+            <!-- Vestido 8 -->
+            <div class="dress-card">
+                <div class="dress-image">
+                    <img src="Imagenes/vestido-novia-8.jpg" alt="Vestido de Novia Sheath con Detalles de Perlas" onerror="this.src='https://via.placeholder.com/300x400/FFF8DC/000000?text=Novia+Sheath+Perlas'">
+                    <div class="dress-overlay">
+                        <button class="favorite-btn">
+                            <i class="far fa-heart"></i>
+                        </button>
+                        <span class="dress-label">EXCLUSIVO</span>
+                    </div>
+                </div>
+                <div class="dress-info">
+                    <h3>Sheath de Perlas</h3>
+                    <p class="dress-description">Vestido sheath adornado con perlas y espalda abierta</p>
+                    <div class="dress-details">
+                        <span class="dress-size">Tallas: XS - M</span>
+                        <span class="dress-price">$25,000</span>
+                    </div>
+                    <button class="rent-btn" onclick="openRentModal(8)">Consultar Disponibilidad</button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Modal de Renta -->
+    <div id="rentModal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <h2>Consulta para Vestido de Novia</h2>
+            <p class="modal-subtitle">Para vestidos de novia, requerimos una cita de prueba y consulta personalizada</p>
+            <form id="rentForm">
+                <div class="form-group">
+                    <label for="nombreCompleto">Nombre Completo:</label>
+                    <input type="text" id="nombreCompleto" required>
+                </div>
+                <div class="form-group">
+                    <label for="telefono">Teléfono:</label>
+                    <input type="tel" id="telefono" required>
+                </div>
+                <div class="form-group">
+                    <label for="email">Email:</label>
+                    <input type="email" id="email" required>
+                </div>
+                <div class="form-group">
+                    <label for="fechaBoda">Fecha de la Boda:</label>
+                    <input type="date" id="fechaBoda" required>
+                </div>
+                <div class="form-group">
+                    <label for="lugarBoda">Lugar de la Boda:</label>
+                    <input type="text" id="lugarBoda" placeholder="Ciudad, Estado">
+                </div>
+                <div class="form-group">
+                    <label for="tallaAprox">Talla Aproximada:</label>
+                    <select id="tallaAprox">
+                        <option value="">Selecciona talla</option>
+                        <option value="XS">XS</option>
+                        <option value="S">S</option>
+                        <option value="M">M</option>
+                        <option value="L">L</option>
+                        <option value="XL">XL</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="comentarios">Comentarios Adicionales:</label>
+                    <textarea id="comentarios" rows="3" placeholder="¿Alguna preferencia especial o estilo que busques?"></textarea>
+                </div>
+                <div class="modal-info">
+                    <p><i class="fas fa-info-circle"></i> Te contactaremos en menos de 24 horas para agendar tu cita de prueba.</p>
+                </div>
+                <div class="modal-actions">
+                    <button type="submit" class="confirm-rent-btn">Solicitar Cita</button>
+                    <button type="button" class="cancel-btn">Cancelar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>AURA DRESSES</h3>
+                <p>Renta de vestidos elegantes para ocasiones especiales</p>
+            </div>
+            <div class="footer-section">
+                <h3>Contacto</h3>
+                <p>Avenida de la Moda 123, Ciudad Elegante</p>
+                <p>Tel: +52 123-456-7890</p>
+                <p>Email: novias@auradresses.com</p>
+            </div>
+            <div class="footer-section">
+                <h3>Servicios Novia</h3>
+                <p>• Citas de prueba personalizadas</p>
+                <p>• Asesoría de estilo gratuita</p>
+                <p>• Alteraciones incluidas</p>
+            </div>
+            <div class="footer-section">
+                <h3>Síguenos</h3>
+                <div class="social-icons">
+                    <a href="#" class="social-icon"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" class="social-icon"><i class="fab fa-instagram"></i></a>
+                    <a href="#" class="social-icon"><i class="fab fa-tiktok"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="copyright">
+            <p>© 2024 AURA DRESSES. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <script src="catalogo.js"></script>
+    <script>
+        // Verificar autenticación
+        async function checkAuth() {
+            try {
+                const response = await fetch('/api/auth/user', {
+                    credentials: 'include'
+                });
+                const data = await response.json();
+                
+                if (data.isAuthenticated && data.user) {
+                    document.getElementById('userSection').style.display = 'flex';
+                    document.getElementById('guestSection').style.display = 'none';
+                    document.getElementById('userName').textContent = data.user.nombre;
+                } else {
+                    document.getElementById('userSection').style.display = 'none';
+                    document.getElementById('guestSection').style.display = 'block';
+                }
+            } catch (error) {
+                console.error('Error verificando autenticación:', error);
+                document.getElementById('userSection').style.display = 'none';
+                document.getElementById('guestSection').style.display = 'block';
+            }
+        }
+
+        async function logout() {
+            try {
+                const response = await fetch('/api/auth/logout', {
+                    method: 'POST',
+                    credentials: 'include'
+                });
+                const result = await response.json();
+                if (result.success) {
+                    window.location.href = 'index.html';
+                }
+            } catch (error) {
+                console.error('Error cerrando sesión:', error);
+            }
+        }
+
+        // Funciones para el modal de consulta de novia
+        function openRentModal(dressId) {
+            // Obtener información del vestido seleccionado
+            const dressCards = document.querySelectorAll('.dress-card');
+            const selectedDress = dressCards[dressId - 1];
+            const dressName = selectedDress.querySelector('h3').textContent;
+            
+            // Mostrar modal
+            const modal = document.getElementById('rentModal');
+            modal.style.display = 'block';
+            
+            // Configurar fecha mínima (hoy + 30 días para bodas)
+            const today = new Date();
+            const minDate = new Date();
+            minDate.setDate(today.getDate() + 30);
+            
+            const fechaBodaInput = document.getElementById('fechaBoda');
+            
+            // Formatear fecha para input type="date"
+            const formatDate = (date) => {
+                return date.toISOString().split('T')[0];
+            };
+            
+            fechaBodaInput.min = formatDate(minDate);
+            
+            // Si el usuario está autenticado, rellenar datos automáticamente
+            fetch('/api/auth/user', {
+                credentials: 'include'
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.isAuthenticated && data.user) {
+                    document.getElementById('nombreCompleto').value = data.user.nombre || '';
+                    document.getElementById('email').value = data.user.email || '';
+                }
+            })
+            .catch(error => console.error('Error obteniendo datos usuario:', error));
+            
+            // Configurar cierre del modal
+            const closeBtn = document.querySelector('.close-modal');
+            const cancelBtn = document.querySelector('.cancel-btn');
+            
+            closeBtn.onclick = function() {
+                modal.style.display = 'none';
+            };
+            
+            cancelBtn.onclick = function() {
+                modal.style.display = 'none';
+            };
+            
+            // Configurar envío del formulario
+            document.getElementById('rentForm').onsubmit = function(e) {
+                e.preventDefault();
+                
+                const consultaData = {
+                    dressId: dressId,
+                    dressName: dressName,
+                    nombre: document.getElementById('nombreCompleto').value,
+                    telefono: document.getElementById('telefono').value,
+                    email: document.getElementById('email').value,
+                    fechaBoda: document.getElementById('fechaBoda').value,
+                    lugarBoda: document.getElementById('lugarBoda').value,
+                    tallaAprox: document.getElementById('tallaAprox').value,
+                    comentarios: document.getElementById('comentarios').value
+                };
+                
+                // Aquí iría la lógica para enviar la consulta al servidor
+                console.log('Consulta de vestido de novia:', consultaData);
+                
+                // Simular éxito
+                alert('¡Consulta enviada con éxito! Te contactaremos en menos de 24 horas para agendar tu cita de prueba.');
+                modal.style.display = 'none';
+            };
+        }
+
+        document.addEventListener('DOMContentLoaded', function() {
+            checkAuth();
+            
+            const userMenuBtn = document.getElementById('userMenuBtn');
+            const dropdownContent = document.getElementById('dropdownContent');
+            
+            if (userMenuBtn) {
+                userMenuBtn.addEventListener('click', function(e) {
+                    e.stopPropagation();
+                    dropdownContent.style.display = dropdownContent.style.display === 'block' ? 'none' : 'block';
+                });
+            }
+            
+            document.addEventListener('click', function() {
+                if (dropdownContent) {
+                    dropdownContent.style.display = 'none';
+                }
+            });
+        });
+    </script>
+</body>
+</html>

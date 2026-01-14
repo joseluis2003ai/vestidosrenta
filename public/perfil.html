@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mi Perfil - AURA DRESSES</title>
+    <link rel="stylesheet" href="styles-renta.css">
+    <style>
+        .profile-container {
+            max-width: 800px;
+            margin: 50px auto;
+            padding: 30px;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .profile-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        .profile-info {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+        }
+        
+        .info-item {
+            margin: 15px 0;
+            padding: 10px 0;
+            border-bottom: 1px solid #e9ecef;
+        }
+    </style>
+</head>
+<body>
+    <!-- Copia aquí la misma barra de navegación de index.html -->
+    <header class="header">
+        <nav class="navbar">
+            <div class="logo">AURA DRESSES</div>
+            <div class="nav-items">
+                <a href="index.html" class="nav-link">INICIO</a>
+                <a href="index.html#nuestra-coleccion" class="nav-link">COLECCIÓN</a>
+                <a href="index.html#como-funciona" class="nav-link">CÓMO FUNCIONA</a>
+                <a href="index.html#contacto" class="nav-link">CONTACTO</a>
+                <a href="Comentarios.html" class="nav-link">COMENTARIOS</a>
+            </div>
+            <div class="nav-actions">
+                <!-- Las mismas secciones de guest y user -->
+                <div id="guestSection" class="auth-buttons">
+                    <button class="user-btn" onclick="window.location.href='Sesion.html'">
+                        <i class="fas fa-user"></i> Iniciar Sesión
+                    </button>
+                </div>
+                <div id="userSection" class="user-menu" style="display: none;">
+                    <div class="user-info">
+                        <div class="user-dropdown">
+                            <button class="user-btn" id="userMenuBtn">
+                                <i class="fas fa-user-circle"></i>
+                                <span class="user-name" id="userName">Usuario</span>
+                                <i class="fas fa-caret-down"></i>
+                            </button>
+                            <div class="dropdown-content" id="dropdownContent">
+                                <a href="perfil.html" class="dropdown-item">
+                                    <i class="fas fa-user"></i> Mi Perfil
+                                </a>
+                                <div class="dropdown-divider"></div>
+                                <a href="#" class="dropdown-item logout-btn" onclick="logout()">
+                                    <i class="fas fa-sign-out-alt"></i> Cerrar Sesión
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <div class="profile-container">
+        <div class="profile-header">
+            <h1>Mi Perfil</h1>
+        </div>
+        <div id="profile-info" class="profile-info">
+            <p>Cargando información del usuario...</p>
+        </div>
+    </div>
+
+    <script src="/auth.js"></script>
+    <script>
+        // Cargar información del perfil cuando el usuario esté autenticado
+        document.addEventListener('DOMContentLoaded', function() {
+            setTimeout(() => {
+                if (window.authSystem && window.authSystem.currentUser) {
+                    const user = window.authSystem.currentUser;
+                    const profileDiv = document.getElementById('profile-info');
+                    profileDiv.innerHTML = `
+                        <div class="info-item">
+                            <strong>Nombre Completo:</strong> ${user.nombreCompleto}
+                        </div>
+                        <div class="info-item">
+                            <strong>Email:</strong> ${user.email}
+                        </div>
+                        <div class="info-item">
+                            <strong>Teléfono:</strong> ${user.telefono || 'No registrado'}
+                        </div>
+                        <div class="info-item">
+                            <strong>Rol:</strong> ${user.rol}
+                        </div>
+                        <div class="info-item">
+                            <strong>Fecha de Registro:</strong> ${new Date(user.fechaRegistro).toLocaleDateString('es-ES')}
+                        </div>
+                    `;
+                }
+            }, 1000);
+        });
+    </script>
+</body>
+</html>

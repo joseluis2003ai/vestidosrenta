@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AURA DRESSES - Admin Login</title>
+    <link rel="stylesheet" href="/login.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        .admin-login-container {
+            max-width: 400px;
+            margin: 100px auto;
+            padding: 40px;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+        
+        .admin-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        .admin-logo {
+            font-size: 28px;
+            font-weight: bold;
+            color: #667eea;
+            margin-bottom: 10px;
+        }
+        
+        .admin-title {
+            color: #333;
+            margin-bottom: 10px;
+            font-size: 22px;
+        }
+        
+        .admin-subtitle {
+            color: #666;
+            font-size: 14px;
+        }
+        
+        .admin-icon {
+            font-size: 48px;
+            color: #667eea;
+            margin-bottom: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="admin-login-container">
+        <div class="admin-header">
+            <div class="admin-icon">
+                <i class="fas fa-lock"></i>
+            </div>
+            <div class="admin-logo">AURA DRESSES</div>
+            <h2 class="admin-title">Panel de Administración</h2>
+            <p class="admin-subtitle">Acceso restringido para administradores</p>
+        </div>
+        
+        <form class="login-form" id="adminLoginForm">
+            <div class="form-group">
+                <label for="email">Correo Electrónico</label>
+                <div class="input-with-icon">
+                    <input type="email" id="email" name="email" placeholder="admin@aura.com" required>
+                    <i class="fas fa-envelope"></i>
+                </div>
+            </div>
+            
+            <div class="form-group">
+                <label for="password">Contraseña</label>
+                <div class="input-with-icon">
+                    <input type="password" id="password" name="password" placeholder="Ingresa tu contraseña" required>
+                    <i class="fas fa-lock"></i>
+                </div>
+            </div>
+            
+            <button type="submit" class="login-btn" id="submitBtn">
+                <span>Acceder al Panel</span>
+                <i class="fas fa-arrow-right"></i>
+            </button>
+            
+            <div class="signup-link">
+                <a href="/Sesion.html">← Volver al login de usuario</a>
+            </div>
+
+            <div id="message" class="message"></div>
+        </form>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const loginForm = document.getElementById('adminLoginForm');
+
+            loginForm.addEventListener('submit', async function(e) {
+                e.preventDefault();
+                
+                const submitBtn = document.getElementById('submitBtn');
+                const messageDiv = document.getElementById('message');
+                
+                submitBtn.disabled = true;
+                submitBtn.innerHTML = 'Accediendo... <i class="fas fa-spinner fa-spin"></i>';
+                messageDiv.innerHTML = '';
+
+                const data = {
+                    email: document.getElementById('email').value,
+                    password: document.getElementById('password').value
+                };
+
+                console.log('📤 Enviando login admin:', data);
+
+                try {
+                    const response = await fetch('/api/admin/login', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                        },
+                        body: JSON.stringify(data),
+                        credentials: 'include'
+                    });
+
+                    const result = await response.json();
+                    console.log('📊 Resultado:', result);
+                    
+                    if (result.success) {
+                        messageDiv.innerHTML = '<div class="success-message">✅ ' + result.message + '</div>';
+                        
+                        setTimeout(() => {
+                            window.location.href = result.redirectTo || '/admin/dashboard.html';
+                        }, 1000);
+                    } else {
+                        messageDiv.innerHTML = '<div class="error-message">❌ ' + result.message + '</div>';
+                        submitBtn.disabled = false;
+                        submitBtn.innerHTML = 'Acceder al Panel <i class="fas fa-arrow-right"></i>';
+                    }
+                } catch (error) {
+                    console.error('❌ Error de conexión:', error);
+                    messageDiv.innerHTML = '<div class="error-message">❌ Error: ' + error.message + '</div>';
+                    submitBtn.disabled = false;
+                    submitBtn.innerHTML = 'Acceder al Panel <i class="fas fa-arrow-right"></i>';
+                }
+            });
+        });
+    </script>
+</body>
+</html>

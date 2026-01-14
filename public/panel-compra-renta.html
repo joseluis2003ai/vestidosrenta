@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Compra o Renta de Vestido - AURA DRESSES</title>
+    <link rel="stylesheet" href="styles-renta.css">
+    <link rel="stylesheet" href="panel-compra.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<!-- Sistema de autenticación -->
+<script src="/auth.js"></script>
+<body>
+    <header class="header">
+        <nav class="navbar">
+            <div class="logo">AURA DRESSES</div>
+            <div class="nav-items">
+                <a href="index.html" class="nav-link">INICIO</a>
+                <div class="catalog-menu">
+                    <a href="VestidosNoche.html" class="nav-link">VESTIDOS DE NOCHE</a>
+                    <a href="VestidosGala.html" class="nav-link">VESTIDOS DE GALA</a>
+                    <a href="VestidosNovia.html" class="nav-link">VESTIDOS DE NOVIA</a>
+                    <a href="VestidosCoctel.html" class="nav-link">VESTIDOS DE COCTEL</a>
+                </div>
+            </div>
+            <div class="nav-actions">
+                <div id="userSection" class="user-menu">
+                    <div class="user-info">
+                        <span class="user-name" id="userName">Usuario</span>
+                        <div class="user-dropdown">
+                            <button class="user-btn" id="userMenuBtn">
+                                <i class="fas fa-user-circle"></i>
+                            </button>
+                            <div class="dropdown-content" id="dropdownContent">
+                                <a href="#" class="dropdown-item">
+                                    <i class="fas fa-user"></i> Mi Perfil
+                                </a>
+                                <a href="#" class="dropdown-item">
+                                    <i class="fas fa-history"></i> Mis Compras
+                                </a>
+                                <a href="#" class="dropdown-item">
+                                    <i class="fas fa-heart"></i> Favoritos
+                                </a>
+                                <div class="dropdown-divider"></div>
+                                <a href="#" class="dropdown-item logout-btn" onclick="logout()">
+                                    <i class="fas fa-sign-out-alt"></i> Cerrar Sesión
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main class="purchase-main">
+        <div class="container">
+            <!-- Progreso del proceso -->
+            <div class="progress-steps">
+                <div class="step active">
+                    <span class="step-number">1</span>
+                    <span class="step-label">Vestido</span>
+                </div>
+                <div class="step">
+                    <span class="step-number">2</span>
+                    <span class="step-label">Opciones</span>
+                </div>
+                <div class="step">
+                    <span class="step-number">3</span>
+                    <span class="step-label">Pago</span>
+                </div>
+                <div class="step">
+                    <span class="step-number">4</span>
+                    <span class="step-label">Confirmación</span>
+                </div>
+            </div>
+
+            <div class="purchase-container">
+                <!-- Sección izquierda: Información del vestido -->
+                <div class="dress-details-section">
+                    <div class="dress-display">
+                        <img id="dressImage" src="https://via.placeholder.com/500x600/8B7355/FFFFFF?text=Vestido+Noche" alt="Vestido de Noche">
+                        <div class="dress-thumbnails">
+                            <img class="thumbnail active" src="https://via.placeholder.com/80x100/8B7355/FFFFFF?text=1" alt="Vista frontal">
+                            <img class="thumbnail" src="https://via.placeholder.com/80x100/8B7355/FFFFFF?text=2" alt="Vista trasera">
+                            <img class="thumbnail" src="https://via.placeholder.com/80x100/8B7355/FFFFFF?text=3" alt="Detalle">
+                            <img class="thumbnail" src="https://via.placeholder.com/80x100/8B7355/FFFFFF?text=4" alt="Material">
+                        </div>
+                    </div>
+                    
+                    <div class="dress-info">
+                        <h1 id="dressTitle">Elegancia Nocturna</h1>
+                        <div class="dress-category">
+                            <span class="category-tag">Vestido de Noche</span>
+                            <span class="dress-code">Código: VN-001</span>
+                        </div>
+                        
+                        <div class="dress-description">
+                            <h3>Descripción</h3>
+                            <p>Vestido largo negro con detalles en encaje francés, escote en V pronunciado y cola de sirena. Perfecto para eventos formales, galas y ocasiones especiales.</p>
+                            <ul>
+                                <li>Material: Encaje francés sobre satín</li>
+                                <li>Forro: Seda natural</li>
+                                <li>Cierre: Cremallera oculta</li>
+                                <li>Largo: Hasta el suelo</li>
+                                <li>Condición: Excelente (usado 3 veces)</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="size-guide">
+                            <h3>Guía de Tallas</h3>
+                            <div class="size-table">
+                                <div class="size-row header">
+                                    <div>Talla</div>
+                                    <div>Busto (cm)</div>
+                                    <div>Cintura (cm)</div>
+                                    <div>Cadera (cm)</div>
+                                </div>
+                                <div class="size-row">
+                                    <div>XS</div>
+                                    <div>80-84</div>
+                                    <div>60-64</div>
+                                    <div>86-90</div>
+                                </div>
+                                <div class="size-row">
+                                    <div>S</div>
+                                    <div>84-88</div>
+                                    <div>64-68</div>
+                                    <div>90-94</div>
+                                </div>
+                                <div class="size-row">
+                                    <div>M</div>
+                                    <div>88-92</div>
+                                    <div>68-72</div>
+                                    <div>94-98</div>
+                                </div>
+                                <div class="size-row">
+                                    <div>L</div>
+                                    <div>92-96</div>
+                                    <div>72-76</div>
+                                    <div>98-102</div>
+                                </div>
+                                <div class="size-row">
+                                    <div>XL</div>
+                                    <div>96-100</div>
+                                    <div>76-80</div>
+                                    <div>102-106</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Sección derecha: Opciones de compra/renta -->
+                <div class="options-section">
+                    <div class="options-card">
+                        <div class="option-selector">
+                            <h2>Selecciona una opción</h2>
+                            <div class="option-buttons">
+                                <button class="option-btn active" id="rentOption">
+                                    <i class="fas fa-calendar-alt"></i>
+                                    <span>Rentar</span>
+                                    <span class="option-price">$1,500</span>
+                                    <span class="option-desc">por 3 días</span>
+                                </button>
+                                <button class="option-btn" id="buyOption">
+                                    <i class="fas fa-shopping-bag"></i>
+                                    <span>Comprar</span>
+                                    <span class="option-price">$12,000</span>
+                                    <span class="option-desc">propiedad permanente</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Opciones de renta (visible por defecto) -->
+                        <div id="rentOptions" class="options-content active">
+                            <div class="option-group">
+                                <h3>Período de Renta</h3>
+                                <div class="duration-options">
+                                    <div class="duration-option active" data-days="3" data-price="1500">
+                                        <span class="duration">3 días</span>
+                                        <span class="price">$1,500</span>
+                                        <span class="per-day">$500/día</span>
+                                    </div>
+                                    <div class="duration-option" data-days="5" data-price="2000">
+                                        <span class="duration">5 días</span>
+                                        <span class="price">$2,000</span>
+                                        <span class="per-day">$400/día</span>
+                                    </div>
+                                    <div class="duration-option" data-days="7" data-price="2500">
+                                        <span class="duration">7 días</span>
+                                        <span class="price">$2,500</span>
+                                        <span class="per-day">$357/día</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="option-group">
+                                <h3>Selecciona Talla</h3>
+                                <div class="size-options">
+                                    <button class="size-option">XS</button>
+                                    <button class="size-option active">S</button>
+                                    <button class="size-option">M</button>
+                                    <button class="size-option">L</button>
+                                    <button class="size-option">XL</button>
+                                </div>
+                                <p class="size-help">¿Necesitas ayuda con las tallas? <a href="#" class="guide-link">Ver guía de tallas</a></p>
+                            </div>
+
+                            <div class="option-group">
+                                <h3>Fechas del Evento</h3>
+                                <div class="date-inputs">
+                                    <div class="date-input">
+                                        <label for="eventDate">Fecha de Entrega:</label>
+                                        <input type="date" id="eventDate" min="">
+                                    </div>
+                                    <div class="date-input">
+                                        <label for="returnDate">Fecha de Devolución:</label>
+                                        <input type="date" id="returnDate" min="">
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="option-group">
+                                <h3>Opciones Adicionales</h3>
+                                <div class="additional-options">
+                                    <label class="checkbox-option">
+                                        <input type="checkbox" id="insurance">
+                                        <span class="checkmark"></span>
+                                        <span class="option-text">Seguro contra daños ($200)</span>
+                                    </label>
+                                    <label class="checkbox-option">
+                                        <input type="checkbox" id="expressDelivery">
+                                        <span class="checkmark"></span>
+                                        <span class="option-text">Entrega express 24h ($300)</span>
+                                    </label>
+                                    <label class="checkbox-option">
+                                        <input type="checkbox" id="alterations">
+                                        <span class="checkmark"></span>
+                                        <span class="option-text">Alteraciones básicas ($500)</span>
+                                    </label>
+                                    <label class="checkbox-option">
+                                        <input type="checkbox" id="cleaning">
+                                        <span class="checkmark"></span>
+                                        <span class="option-text">Limpieza profesional incluida</span>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Opciones de compra (oculto por defecto) -->
+                        <div id="buyOptions" class="options-content">
+                            <div class="option-group">
+                                <h3>Selecciona Talla</h3>
+                                <div class="size-options">
+                                    <button class="size-option">XS</button>
+                                    <button class="size-option active">S</button>
+                                    <button class="size-option">M</button>
+                                    <button class="size-option">L</button>
+                                    <button class="size-option">XL</button>
+                                </div>
+                            </div>
+
+                            <div class="option-group">
+                                <h3>Opciones de Envío</h3>
+                                <div class="shipping-options">
+                                    <label class="radio-option">
+                                        <input type="radio" name="shipping" value="standard" checked>
+                                        <span class="radiomark"></span>
+                                        <div class="option-details">
+                                            <span class="option-title">Estándar (5-7 días)</span>
+                                            <span class="option-price">Gratis</span>
+                                        </div>
+                                    </label>
+                                    <label class="radio-option">
+                                        <input type="radio" name="shipping" value="express">
+                                        <span class="radiomark"></span>
+                                        <div class="option-details">
+                                            <span class="option-title">Express (2-3 días)</span>
+                                            <span class="option-price">$250</span>
+                                        </div>
+                                    </label>
+                                    <label class="radio-option">
+                                        <input type="radio" name="shipping" value="nextday">
+                                        <span class="radiomark"></span>
+                                        <div class="option-details">
+                                            <span class="option-title">24 horas</span>
+                                            <span class="option-price">$500</span>
+                                        </div>
+                                    </label>
+                                </div>
+                            </div>
+
+                            <div class="option-group">
+                                <h3>Garantía</h3>
+                                <div class="warranty-options">
+                                    <label class="radio-option">
+                                        <input type="radio" name="warranty" value="none" checked>
+                                        <span class="radiomark"></span>
+                                        <div class="option-details">
+                                            <span class="option-title">Sin garantía extendida</span>
+                                        </div>
+                                    </label>
+                                    <label class="radio-option">
+                                        <input type="radio" name="warranty" value="6months">
+                                        <span class="radiomark"></span>
+                                        <div class="option-details">
+                                            <span class="option-title">6 meses garantía ($300)</span>
+                                        </div>
+                                    </label>
+                                    <label class="radio-option">
+                                        <input type="radio" name="warranty" value="1year">
+                                        <span class="radiomark"></span>
+                                        <div class="option-details">
+                                            <span class="option-title">1 año garantía ($500)</span>
+                                        </div>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Resumen y total -->
+                        <div class="summary-section">
+                            <h3>Resumen del Pedido</h3>
+                            <div class="summary-details">
+                                <div class="summary-item">
+                                    <span>Vestido "Elegancia Nocturna"</span>
+                                    <span id="basePrice">$1,500</span>
+                                </div>
+                                <div class="summary-item">
+                                    <span>Período de renta (3 días)</span>
+                                    <span>$1,500</span>
+                                </div>
+                                <div class="summary-item additional">
+                                    <span>Seguro contra daños</span>
+                                    <span>$0</span>
+                                </div>
+                                <div class="summary-item additional">
+                                    <span>Entrega express 24h</span>
+                                    <span>$0</span>
+                                </div>
+                                <div class="summary-item additional">
+                                    <span>Alteraciones básicas</span>
+                                    <span>$0</span>
+                                </div>
+                                <div class="summary-item">
+                                    <span>Envío</span>
+                                    <span>$0</span>
+                                </div>
+                                <div class="summary-total">
+                                    <span>Total</span>
+                                    <span id="totalPrice">$1,500</span>
+                                </div>
+                            </div>
+
+                            <div class="action-buttons">
+                                <button class="btn-secondary" onclick="addToFavorites()">
+                                    <i class="far fa-heart"></i> Agregar a Favoritos
+                                </button>
+                                <button class="btn-primary" onclick="proceedToPayment()">
+                                    Continuar al Pago <i class="fas fa-arrow-right"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Modal de Confirmación de Pago -->
+    <div id="paymentModal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <h2>Confirmar Pago</h2>
+            
+            <div class="payment-methods">
+                <h3>Método de Pago</h3>
+                <div class="method-options">
+                    <div class="method-option active" data-method="card">
+                        <i class="fas fa-credit-card"></i>
+                        <span>Tarjeta de Crédito/Débito</span>
+                    </div>
+                    <div class="method-option" data-method="paypal">
+                        <i class="fab fa-paypal"></i>
+                        <span>PayPal</span>
+                    </div>
+                    <div class="method-option" data-method="transfer">
+                        <i class="fas fa-university"></i>
+                        <span>Transferencia Bancaria</span>
+                    </div>
+                </div>
+
+                <div id="cardPayment" class="payment-form active">
+                    <form id="cardForm">
+                        <div class="form-group">
+                            <label for="cardNumber">Número de Tarjeta</label>
+                            <input type="text" id="cardNumber" placeholder="1234 5678 9012 3456" maxlength="19">
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="expiryDate">Fecha de Expiración</label>
+                                <input type="text" id="expiryDate" placeholder="MM/AA">
+                            </div>
+                            <div class="form-group">
+                                <label for="cvv">CVV</label>
+                                <input type="text" id="cvv" placeholder="123" maxlength="3">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="cardName">Nombre en la Tarjeta</label>
+                            <input type="text" id="cardName" placeholder="JUAN PEREZ">
+                        </div>
+                    </form>
+                </div>
+
+                <div id="paypalPayment" class="payment-form">
+                    <p>Serás redirigido a PayPal para completar el pago de manera segura.</p>
+                    <button class="btn-paypal">
+                        <i class="fab fa-paypal"></i> Pagar con PayPal
+                    </button>
+                </div>
+
+                <div id="transferPayment" class="payment-form">
+                    <p>Datos para transferencia bancaria:</p>
+                    <div class="transfer-details">
+                        <p><strong>Banco:</strong> BBVA</p>
+                        <p><strong>CLABE:</strong> 012 180 00123456789 1</p>
+                        <p><strong>Cuenta:</strong> 0123 4567 89</p>
+                        <p><strong>Beneficiario:</strong> AURA DRESSES S.A. de C.V.</p>
+                        <p><strong>Referencia:</strong> VN-001-USER123</p>
+                    </div>
+                    <p class="transfer-note">Una vez realizada la transferencia, envía el comprobante a pagos@auradresses.com</p>
+                </div>
+            </div>
+
+            <div class="modal-summary">
+                <h3>Resumen Final</h3>
+                <div class="summary-items">
+                    <div class="summary-item">
+                        <span>Vestido:</span>
+                        <span>Elegancia Nocturna - Talla S</span>
+                    </div>
+                    <div class="summary-item">
+                        <span>Opción:</span>
+                        <span id="modalOption">Renta (3 días)</span>
+                    </div>
+                    <div class="summary-item">
+                        <span>Total:</span>
+                        <span id="modalTotal">$1,500 MXN</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="modal-actions">
+                <button class="btn-secondary" onclick="closePaymentModal()">Cancelar</button>
+                <button class="btn-primary" onclick="confirmPayment()">Confirmar Pago</button>
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>AURA DRESSES</h3>
+                <p>Compra o renta de vestidos elegantes</p>
+            </div>
+            <div class="footer-section">
+                <h3>Garantías</h3>
+                <p>• 7 días de devolución</p>
+                <p>• Seguro contra daños</p>
+                <p>• Calidad garantizada</p>
+            </div>
+            <div class="footer-section">
+                <h3>Atención al Cliente</h3>
+                <p>Tel: +52 800-123-4567</p>
+                <p>Email: ventas@auradresses.com</p>
+                <p>Horario: 9am - 7pm</p>
+            </div>
+        </div>
+        <div class="copyright">
+            <p>© 2024 AURA DRESSES. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <script src="panel-compra.js"></script>
+</body>
+</html>
